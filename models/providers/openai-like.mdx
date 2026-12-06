@@ -72,3 +72,43 @@ For specific providers, use the dedicated classes:
 - [OpenRouterResponses](/reference/models/openrouter-responses) for OpenRouter
 
 See [OpenResponses reference](/reference/models/open-responses) for full parameters.
+
+## Example: Inference.net
+
+[Inference.net](https://inference.net/models) supports both Chat Completions (`OpenAILike`) and the Responses API (`OpenResponses`) at `https://api.inference.net/v1`. Export your `INFERENCE_API_KEY` from [inference.net](https://inference.net/) and pass any live model ID from `https://api.inference.net/v1/models` (such as `deepseek-v4.1-flash-1017`, `moonshotai/kimi-k3.1-pro`, or `glm-5.3`).
+
+<CodeGroup>
+
+```python chat_completions.py
+from os import getenv
+from agno.agent import Agent
+from agno.models.openai.like import OpenAILike
+
+agent = Agent(
+    model=OpenAILike(
+        id="deepseek-v4.1-flash-1017",
+        api_key=getenv("INFERENCE_API_KEY"),
+        base_url="https://api.inference.net/v1",
+    )
+)
+
+agent.print_response("Summarize the benefits of prompt caching for multi-turn agents.")
+```
+
+```python responses_api.py
+from os import getenv
+from agno.agent import Agent
+from agno.models.openai import OpenResponses
+
+agent = Agent(
+    model=OpenResponses(
+        id="moonshotai/kimi-k3.1-pro",
+        api_key=getenv("INFERENCE_API_KEY"),
+        base_url="https://api.inference.net/v1",
+    )
+)
+
+agent.print_response("Summarize the benefits of prompt caching for multi-turn agents.")
+```
+
+</CodeGroup>
